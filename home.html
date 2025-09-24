@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  <style>
+    #service{
+      display: flex;
+      justify-content: space-around;
+      
+    }
+    nav{
+      background-color: #0d6efd !important;
+      
+    }
+    nav .nav-link {
+  color: white !important; 
+}
+nav button{
+  background-color: #0d6efd;
+  color: white !important;
+  border: none;
+}
+body {
+  background: url('./images/card-wo.jpg') no-repeat center center;
+  background-size: cover;   
+  width: 100%;              
+   
+  
+               
+}
+.section1 div{
+  margin: 0px;
+  height: 600px;
+}
+#service{
+  color: white;
+}
+#service input{
+  width: 100%;
+  height: 35px;
+  border-radius: 5px;
+}
+#service h1{
+  text-align: center;
+  color: white;
+  text-shadow: 10px black;
+}
+#service button{
+  display: block;
+  margin: 10px auto;
+  height: 35px;
+  border-radius: 5px;
+  background-color: #0d6efd ;
+  color: white;
+}
+footer {
+  background-color: #0d6efd;
+  color: white;
+  text-align: center;
+  padding: 10px 0;
+}
+
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg bg-body-primary">
+  <div class="container-fluid">
+    
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarText" aria-controls="navbarText" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarText">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link "  href="#">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Features</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Pricing</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">About</a>
+        </li>
+      </ul>
+      <span class="navbar-text">
+       <button onclick="logout()">Log Out</button>
+      </span>
+    </div>
+  </div>
+</nav> 
+
+
+<section class="section1">
+  <div style="background-color: rgba(33, 37, 41, 0.7);width: 900px; margin-left: 150px; height: 150px; margin-top: 10px; color: white; text-align: center; padding: 20px; ">
+  <h1 id="user">Welcome </h1>
+  <h3>Online Banking Services</h3>
+</div>
+
+  <div id="service">
+    <div id="deposi">
+      <h1>Deposit</h1>
+      <div style="border: 1px white solid; width: 500px; padding: 20px; height: 250px;">
+        <input type="text" placeholder="Enter your Amount" id="damount"><br><br>
+        <input type="text" placeholder="Enter your Account Number" id="dacc"><br> <br>
+        <button onclick="deposit()">Deposit</button>
+        <p id="deposite">
+
+        </p>
+      </div>
+    </div>
+    <div id="withdrawl">
+      <h1>Withdraw</h1>
+      <div style="border: 1px white solid; width: 500px; padding: 20px; height: 250px;">
+        <input type="text" placeholder="Enter your Amount" id="wamount"><br><br>
+        <input type="text" placeholder="Enter your Account Number" id="wacc"><br><br>
+        <button onclick="withdraw() ">Withdraw</button>
+        <p id="withdraw" >
+
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<footer>
+  <div class="text-center p-4">
+    <span>© 2021 Copyright:</span>
+    <a class="text-reset fw-bold" href="https://mdbootstrap.com/"><span>Mybank.com</span></a>
+  </div>
+</footer>
+
+
+<script>
+  const DACN=document.getElementById('dacc')
+  const DAMOUNT=document.getElementById('damount')
+    const WACN=document.getElementById('wacc')
+  const WAMOUNT=document.getElementById('wamount')
+
+
+  
+
+function deposit() {
+  let damount = parseFloat(DAMOUNT.value); 
+  let daccount = DACN.value;
+
+  if (!daccount || isNaN(damount)) {
+    alert("Please enter valid account number and amount");
+    return;
+  }
+
+  
+  let customer = JSON.parse(localStorage.getItem(daccount));
+
+  if (customer) {
+    
+    customer.balance = customer.balance ? customer.balance + damount : damount;
+    alert('Your amount is  successfully added')
+    
+    localStorage.setItem(daccount, JSON.stringify(customer));
+
+    document.getElementById("deposite").textContent =
+      ` New Balance: ₹${customer.balance}`;
+      deposite.style.color='red'
+      deposite.style.textAlign = 'center';
+  } else {
+    alert("Account number not found");
+  }
+
+  
+  DAMOUNT.value = "";
+  DACN.value = "";
+}
+
+function withdraw() {
+  let wamount = parseFloat(WAMOUNT.value);
+  let waccount = WACN.value;
+
+  if (!waccount || isNaN(wamount)) {
+    alert("Please enter valid account number and amount");
+    return;
+  }
+
+  let customer = JSON.parse(localStorage.getItem(waccount));
+
+  if (customer) {
+    if (customer.balance >= wamount) {
+      customer.balance -= wamount;
+      localStorage.setItem(waccount, JSON.stringify(customer));
+      alert(`Bank Balance before withdrawal: ₹${customer.balance}`)
+      alert(`withdrawal amount: ${wamount}`)
+      alert(`Your amount is  successfully withdrawn`)
+      alert(`After withdrawal balance : ${customer.balance}`)
+      const withdraw = document.getElementById("withdraw")
+      withdraw.style.color='red'
+      withdraw.style.fontWeight='bold'
+      withdraw.style.textAlign = 'center';
+      document.getElementById("withdraw").textContent =
+        `Your Current Balance  ₹${customer.balance}`;
+    } else {
+      alert("Insufficient funds...!");
+    }
+  } else {
+    alert("Account number not found");
+  }
+
+  WAMOUNT.value = "";
+  WACN.value = "";
+}
+
+function logout() {
+  window.location='index.html'
+}
+
+
+
+</script>
+</body>
+</html>

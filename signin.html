@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+      display: flex;
+      justify-content: center;   /* center horizontally */
+      align-items: center;       /* center vertically */
+      min-height: 100vh;         /* full screen height */
+      background-color: #f8f9fa;
+    }
+    div {
+      background-color: #ecf0f3;
+      width: 300px;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;        /* center text + inline elements */
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    img {
+      border-radius: 50px;
+      border: 10px solid #949a9e;
+    }
+    input, button {
+      width: 80%;
+      margin: 10px 0;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 25px;
+      height: 30px;
+      box-shadow: 1px 2px black;
+    }
+    button {
+      background-color: #339af0;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #2035d3;
+    }
+    a {
+      display: inline-block;
+      margin-top: 10px;
+      color: #74C0FC;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    </style>
+</head>
+<body>
+    <div>
+        <img src="./images/bank_PNG5.png" width="80px" height="80px " alt="">
+        <h1>My Bank</h1>
+        <input type="text" placeholder="Username" id="uname"><br>
+        <input type="text" placeholder="Account number" id="acnumber"><br>
+        <input type="password" placeholder="Password" id="password"><br>
+        <button onclick="register()">Register</button><br>   
+        <a onclick="login()">Log in</a>
+    </div>
+<script>
+    function register() {
+        const uname=document.getElementById('uname').value
+        const acnumber=document.getElementById('acnumber').value
+        const password=document.getElementById('password').value
+        let customer={
+            username:uname,
+            id:acnumber,
+            password:password
+        }
+         if (uname === "" || acnumber === "" || password === "") {
+        alert("Please fill in all fields before submitting.");
+        return; 
+    }
+        if(customer.id in localStorage){
+            alert("Account Number Already Exists")
+        }
+        else{
+            localStorage.setItem(customer.id,JSON.stringify(customer))
+            alert("Customer Details Added")
+            document.getElementById('uname').value=""
+            const acnumber=document.getElementById('acnumber').value=""
+            const password=document.getElementById('password').value=""
+        }
+
+    }
+    function login() {
+        window.location='login.html'
+    }
+</script>
+</body>
+</html>
